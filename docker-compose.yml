@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: aegisops-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: aegisops_root_pass
+      MYSQL_DATABASE: aegisops
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: aegisops-redis
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6379:6379"
+
+volumes:
+  mysql_data:
